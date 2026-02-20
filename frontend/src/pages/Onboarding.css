@@ -1,0 +1,163 @@
+/**
+ * @file pages/Onboarding.css
+ * @description 온보딩 화면 스타일 (토스/텔레그램 스타일)
+ */
+
+.onboarding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #ffffff;
+  padding: 24px;
+  position: relative;
+}
+
+/* Skip button */
+.onboarding-skip {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: #9CA3AF;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.onboarding-skip:hover {
+  color: #6B7280;
+}
+
+/* Content area */
+.onboarding-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 320px;
+}
+
+/* Icon */
+.onboarding-icon {
+  margin-bottom: 40px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Title */
+.onboarding-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+}
+
+/* Description */
+.onboarding-description {
+  font-size: 16px;
+  color: #6B7280;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Dots indicator */
+.onboarding-dots {
+  display: flex;
+  gap: 8px;
+  margin: 32px 0;
+}
+
+.onboarding-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E5E7EB;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.onboarding-dot.active {
+  background: #3B82F6;
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Button */
+.onboarding-button {
+  width: 100%;
+  max-width: 320px;
+  padding: 16px 24px;
+  background: #3B82F6;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 24px;
+}
+
+.onboarding-button:hover {
+  background: #2563EB;
+  transform: translateY(-1px);
+}
+
+.onboarding-button:active {
+  transform: translateY(0);
+}
+
+/* Safe area for iOS */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .onboarding {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .onboarding {
+    background: #111827;
+  }
+
+  .onboarding-title {
+    color: #F9FAFB;
+  }
+
+  .onboarding-description {
+    color: #9CA3AF;
+  }
+
+  .onboarding-dot {
+    background: #374151;
+  }
+
+  .onboarding-dot.active {
+    background: #3B82F6;
+  }
+
+  .onboarding-skip {
+    color: #6B7280;
+  }
+
+  .onboarding-skip:hover {
+    color: #9CA3AF;
+  }
+}

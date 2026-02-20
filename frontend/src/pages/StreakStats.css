@@ -1,0 +1,236 @@
+/**
+ * StreakStats.css
+ * 학습 통계 페이지 스타일 - 검정 테마 (레퍼런스 기반)
+ */
+
+.streak-stats-page {
+  min-height: 100vh;
+  background: #1a1a1a;
+  padding-bottom: 40px;
+}
+
+/* 헤더 */
+.streak-header {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  padding-top: calc(16px + env(safe-area-inset-top, 0));
+}
+
+.streak-header .back-btn {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 0.15s;
+}
+
+.streak-header .back-btn:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 메인 스트릭 요약 */
+.streak-summary {
+  padding: 20px 28px 40px;
+}
+
+.streak-label {
+  font-size: 18px;
+  color: #fff;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.streak-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.main-flame {
+  color: #ff6b6b;
+  fill: #ff6b6b;
+  align-self: center;
+}
+
+.streak-number {
+  font-size: 56px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.streak-unit {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.week-comparison-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #2a2a2a;
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.week-comparison-badge .positive {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.week-comparison-badge .negative {
+  color: #f87171;
+  font-weight: 600;
+}
+
+/* 캘린더 */
+.streak-calendar {
+  margin: 0 20px;
+  background: #2a2a2a;
+  border-radius: 24px;
+  padding: 24px 20px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.calendar-header .nav-btn {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.calendar-header .nav-btn:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.calendar-header .month-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.weekday-labels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 16px;
+}
+
+.weekday-labels .weekday {
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px 4px;
+}
+
+.calendar-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 70px;
+}
+
+.calendar-day.empty {
+  background: transparent;
+}
+
+.day-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.flame-badge {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flame-badge .day-flame-icon {
+  position: absolute;
+  color: #444;
+  fill: #444;
+}
+
+.flame-badge.active .day-flame-icon {
+  color: #ff6b6b;
+  fill: #ff6b6b;
+}
+
+.flame-badge .day-number {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 700;
+  color: #888;
+  margin-top: 2px;
+}
+
+.flame-badge.active .day-number {
+  color: #fff;
+}
+
+.day-word-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+}
+
+/* 로딩 */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #ff6b6b;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

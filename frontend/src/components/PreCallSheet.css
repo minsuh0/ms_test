@@ -1,0 +1,356 @@
+/**
+ * PreCallSheet.css
+ * 전화 전 설정 시트 스타일
+ */
+
+.precall-sheet-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: overlayFadeIn 0.25s ease;
+}
+
+.precall-sheet-overlay.closing {
+  animation: overlayFadeOut 0.2s ease forwards;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlayFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.precall-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  padding: 12px 20px 32px;
+  animation: sheetSlideUp 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  overflow-y: auto;
+}
+
+.precall-sheet.closing {
+  animation: sheetSlideDown 0.2s ease-out forwards;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetSlideDown {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(30%);
+    opacity: 0;
+  }
+}
+
+/* 핸들바 */
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: #ddd;
+  border-radius: 2px;
+  margin: 0 auto 16px;
+}
+
+/* 헤더 */
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.sheet-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+}
+
+.sheet-close-btn {
+  background: none;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 섹션 */
+.sheet-section {
+  margin-bottom: 24px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.section-label svg {
+  color: #666;
+}
+
+.section-hint {
+  font-size: 12px;
+  color: #888;
+  margin-top: 8px;
+}
+
+/* 대화 시간 옵션 */
+.duration-options {
+  display: flex;
+  gap: 10px;
+}
+
+.duration-btn {
+  flex: 1;
+  padding: 14px;
+  background: #f5f5f5;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #666;
+  transition: all 0.15s ease;
+}
+
+.duration-btn.selected {
+  background: #fff;
+  border-color: #111;
+  color: #111;
+}
+
+.duration-btn:active {
+  transform: scale(0.98);
+}
+
+/* 집중 영역 옵션 - 5개를 균등하게 */
+.focus-options {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.focus-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 4px;
+  background: #fff;
+  border: 1.5px solid #eee;
+  border-radius: 12px;
+  transition: all 0.15s ease;
+}
+
+.focus-btn.selected {
+  border-color: var(--focus-color, #111);
+  background: #fafafa;
+}
+
+.focus-btn:active {
+  transform: scale(0.97);
+}
+
+.focus-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  border-radius: 10px;
+  transition: all 0.15s ease;
+}
+
+.focus-btn.selected .focus-icon {
+  background: color-mix(in srgb, var(--focus-color, #111) 12%, white);
+}
+
+.focus-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #666;
+}
+
+.focus-btn.selected .focus-label {
+  color: #111;
+  font-weight: 600;
+}
+
+/* 발화 구조 가이드 */
+.sheet-section:last-of-type {
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.section-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.section-label-row .section-label {
+  margin-bottom: 0;
+}
+
+.toggle-switch {
+  width: 48px;
+  height: 28px;
+  background: #ddd;
+  border-radius: 14px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.toggle-switch.active {
+  background: #111;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.toggle-switch.active .toggle-thumb {
+  left: 23px;
+}
+
+.structure-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.structure-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #f5f5f5;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.structure-btn.selected {
+  background: #fff;
+  border-color: #111;
+}
+
+.structure-btn:active {
+  transform: scale(0.99);
+}
+
+.structure-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+}
+
+.structure-steps {
+  font-size: 12px;
+  color: #888;
+}
+
+.structure-btn.selected .structure-steps {
+  color: #666;
+}
+
+/* 맞춤형 대화 설정 */
+.custom-message-section {
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.optional-badge {
+  font-size: 11px;
+  color: #888;
+  font-weight: 400;
+  margin-left: auto;
+}
+
+.custom-message-input {
+  width: 100%;
+  padding: 14px;
+  background: #f5f5f5;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  resize: none;
+  transition: all 0.15s ease;
+}
+
+.custom-message-input::placeholder {
+  color: #999;
+}
+
+.custom-message-input:focus {
+  outline: none;
+  background: #fff;
+  border-color: #111;
+}
+
+/* 푸터 */
+.sheet-footer {
+  margin-top: 8px;
+}
+
+.start-call-btn {
+  width: 100%;
+  padding: 16px;
+  background: #111;
+  color: #fff;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.start-call-btn:active {
+  background: #333;
+  transform: scale(0.99);
+}

@@ -1,0 +1,1135 @@
+/**
+ * GroupTab 스타일 - 미니멀 & 트렌디
+ */
+
+.group-tab {
+  padding: 0 20px 100px;
+  position: relative;
+}
+
+/* 새로고침 버튼 - 숨김 (헤더에서 처리) */
+.refresh-btn {
+  display: none;
+}
+
+/* 리워드 카드 */
+.reward-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.reward-icon {
+  width: 32px;
+  height: 32px;
+  background: #f0f9f0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #10b981;
+}
+
+.reward-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.reward-progress-bar {
+  flex: 1;
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.reward-progress-fill {
+  height: 100%;
+  background: #10b981;
+  border-radius: 3px;
+}
+
+.reward-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.reward-total {
+  font-weight: 500;
+  color: #999;
+}
+
+/* 서브 탭 */
+.group-sub-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.group-sub-tab {
+  flex: 1;
+  padding: 12px 20px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #999;
+  cursor: pointer;
+  position: relative;
+}
+
+.group-sub-tab.active {
+  color: #111;
+}
+
+.group-sub-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 2px;
+  background: #111;
+  border-radius: 1px;
+}
+
+/* 섹션 라벨 */
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+  margin: 0 0 12px 0;
+}
+
+/* ===== 친구 탭 ===== */
+.friends-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 친구 초대 버튼 */
+.invite-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.invite-btn:active {
+  background: #333;
+}
+
+/* 랭킹 섹션 */
+.ranking-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #f0f0f0;
+}
+
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ranking-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 12px;
+}
+
+.ranking-item:first-child {
+  background: #fffbeb;
+}
+
+.ranking-item.is-me {
+  background: #f0f7ff;
+}
+
+.ranking-rank {
+  width: 24px;
+  min-width: 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #666;
+}
+
+.ranking-avatar {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  background: #ddd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ranking-item:first-child .ranking-avatar {
+  background: #f59e0b;
+}
+
+.ranking-item:nth-child(2) .ranking-avatar {
+  background: #a78bfa;
+}
+
+.ranking-item:nth-child(3) .ranking-avatar {
+  background: #a78bfa;
+}
+
+.ranking-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ranking-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.me-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #3b82f6;
+  background: #eff6ff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.ranking-streak {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f97316;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 함께 공부 중 */
+.studying-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #f0f0f0;
+}
+
+.studying-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.studying-empty p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin: 12px 0 4px;
+}
+
+.studying-empty span {
+  font-size: 12px;
+  color: #999;
+}
+
+.studying-friends-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.studying-friend-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f0fdf4;
+  border-radius: 12px;
+}
+
+.studying-friend-item .friend-avatar {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  background: #10b981;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.studying-friend-item span {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+}
+
+.studying-indicator {
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ===== 챌린지 탭 ===== */
+.challenge-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.challenge-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 챌린지 카드 */
+.challenge-card {
+  padding: 20px;
+  border-radius: 16px;
+  color: #fff;
+  cursor: pointer;
+  margin-bottom: 12px;
+  background: #111;
+}
+
+.challenge-card:active {
+  opacity: 0.95;
+}
+
+.challenge-category {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.7;
+  margin-bottom: 8px;
+}
+
+.category-dot {
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+}
+
+.challenge-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.challenge-items {
+  font-size: 13px;
+  opacity: 0.7;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* 내 챌린지 진행도 */
+.my-challenges-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.my-challenge-progress {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.my-challenge-progress .progress-title {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.my-challenge-progress .progress-bar-container {
+  width: 70px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.my-challenge-progress .progress-bar-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.my-challenge-progress .progress-text {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+  min-width: 45px;
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 빈 챌린지 */
+.empty-challenges {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px;
+  background: #fafafa;
+  border-radius: 16px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.empty-challenges p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin: 12px 0 4px;
+}
+
+.empty-challenges span {
+  font-size: 12px;
+  color: #999;
+}
+
+/* 완료 챌린지 링크 */
+.completed-link {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #10b981;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+/* 참여 가능한 챌린지 */
+.available-challenges {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.available-challenge-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #f0f0f0;
+}
+
+.challenge-icon-box {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.challenge-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.challenge-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  margin: 0 0 3px;
+}
+
+.challenge-info p {
+  font-size: 12px;
+  color: #888;
+  margin: 0 0 6px;
+}
+
+.challenge-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.challenge-meta span {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: #999;
+}
+
+/* 난이도 라벨 */
+.difficulty {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.difficulty.easy {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.difficulty.medium {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.difficulty.hard {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* 참여 버튼 */
+.join-btn {
+  padding: 8px 14px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.join-btn:active {
+  background: #333;
+}
+
+.join-btn:disabled {
+  background: #ddd;
+  cursor: not-allowed;
+}
+
+/* 챌린지 만들기 버튼 */
+.create-challenge-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 14px;
+  background: #fff;
+  border: 1px dashed #ddd;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+}
+
+.create-challenge-btn:active {
+  background: #fafafa;
+}
+
+/* 로딩 & 에러 상태 */
+.group-tab.loading-state,
+.group-tab.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 16px;
+}
+
+.group-tab.loading-state p,
+.group-tab.error-state p {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+}
+
+.group-tab.error-state button {
+  padding: 10px 20px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 스핀 애니메이션 */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 빈 상태 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.empty-state p {
+  font-size: 13px;
+  color: #666;
+  margin: 10px 0 0;
+}
+
+/* ===== 모달 스타일 ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 20px calc(40px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  animation: slideUp 0.25s ease;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+/* 모달 손잡이 */
+.modal-content::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 4px;
+  background: #ddd;
+  border-radius: 2px;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #666;
+}
+
+.modal-close:active {
+  background: #eee;
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-top: 8px;
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  margin: 0;
+}
+
+.modal-desc {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 20px;
+}
+
+/* 초대 모달 */
+.invite-code-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f8f8f8;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  min-height: 60px;
+}
+
+.invite-code {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #111;
+  font-family: monospace;
+}
+
+.invite-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.copy-btn,
+.share-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.copy-btn {
+  background: #111;
+  color: #fff;
+}
+
+.copy-btn:disabled,
+.share-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.share-btn {
+  background: #f0f0f0;
+  color: #111;
+}
+
+.copy-btn:active {
+  background: #333;
+}
+
+.share-btn:active {
+  background: #e0e0e0;
+}
+
+.invite-note {
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+  margin: 0;
+}
+
+/* 완료 챌린지 모달 */
+.completed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.completed-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #f8f8f8;
+  border-radius: 12px;
+}
+
+.completed-icon {
+  width: 40px;
+  height: 40px;
+  background: #ecfdf5;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.completed-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.completed-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.completed-info p {
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+}
+
+.completed-badge {
+  width: 28px;
+  height: 28px;
+  background: #fffbeb;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-completed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-completed p {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin: 16px 0 4px;
+}
+
+.empty-completed span {
+  font-size: 13px;
+  color: #999;
+}
+
+/* 챌린지 만들기 모달 */
+.create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #111;
+  background: #fff;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #111;
+}
+
+.form-group input::placeholder {
+  color: #bbb;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.target-input {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.target-input input {
+  flex: 1;
+  min-width: 0;
+}
+
+.target-input select {
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.create-submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.create-submit-btn:disabled {
+  background: #ddd;
+  cursor: not-allowed;
+}
+
+.create-submit-btn:active:not(:disabled) {
+  background: #333;
+}
+
+/* ===== 커스텀 드롭다운 ===== */
+.custom-dropdown {
+  position: relative;
+}
+
+.dropdown-trigger {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111;
+  cursor: pointer;
+  width: 100%;
+  min-width: 80px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dropdown-trigger:hover {
+  border-color: #ccc;
+}
+
+.dropdown-trigger:focus {
+  border-color: #111;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+.dropdown-trigger svg {
+  color: #888;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.dropdown-trigger svg.rotate {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  overflow: hidden;
+  animation: dropdownFade 0.15s ease;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.dropdown-item:hover {
+  background: #f8f8f8;
+}
+
+.dropdown-item:active {
+  background: #f0f0f0;
+}
+
+.dropdown-item.selected {
+  background: #f5f5f5;
+  color: #111;
+  font-weight: 600;
+}
+
+.dropdown-item svg {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.dropdown-item + .dropdown-item {
+  border-top: 1px solid #f0f0f0;
+}
+
+/* 난이도 드롭다운 특별 스타일 */
+.difficulty-dropdown .dropdown-trigger {
+  min-width: 100px;
+}
+
+.difficulty-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* target-input 내 드롭다운 */
+.target-input .custom-dropdown {
+  flex-shrink: 0;
+}
+
+.target-input .dropdown-trigger {
+  min-width: 70px;
+  width: auto;
+}
+
+.target-input .dropdown-menu {
+  min-width: 90px;
+}

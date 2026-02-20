@@ -1,0 +1,1732 @@
+/**
+ * Home.jsx 스타일
+ * 미니멀 & 프리미엄 디자인
+ */
+
+/* 탭 콘텐츠 전환 애니메이션 */
+.home-tab-content,
+.call-tab-content,
+.schedule-section {
+  animation: tabFadeIn 0.2s ease;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Base Layout */
+.ringle-home {
+  min-height: 100vh;
+  background: #fafafa;
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+/* Header */
+.ringle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px 16px;
+  padding-top: calc(20px + env(safe-area-inset-top, 0px));
+  padding-left: calc(20px + env(safe-area-inset-left, 0px));
+  padding-right: calc(20px + env(safe-area-inset-right, 0px));
+  background: #fafafa;
+}
+
+.ringle-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.5px;
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.streak-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #111;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.streak-badge:active {
+  opacity: 0.7;
+}
+
+.streak-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+}
+
+/* Profile Dropdown */
+.profile-wrapper {
+  position: relative;
+}
+
+.profile-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99;
+}
+
+.profile-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  min-width: 200px;
+  z-index: 100;
+  overflow: hidden;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile-info {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.profile-email {
+  font-size: 13px;
+  color: #666;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout-menu-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.logout-menu-btn:active {
+  background: #f5f5f5;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  background: #fff;
+  margin: 0 16px;
+  padding: 4px;
+  border-radius: 12px;
+  gap: 4px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.tab.active {
+  color: #111;
+  background: #f0f0f0;
+  font-weight: 600;
+}
+
+/* Main Content */
+.main-content {
+  padding: 16px 16px;
+}
+
+/* Tutor Card */
+.tutor-card {
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 16px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tutor-card:active {
+  transform: scale(0.98);
+  background: #fafafa;
+}
+
+.tutor-edit-icon {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 28px;
+  height: 28px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+}
+
+.tutor-avatar-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.tutor-avatar {
+  width: 70px;
+  height: 70px;
+  background: #111;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid #eee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tutor-avatar span {
+  font-size: 28px;
+  font-weight: 600;
+  color: white;
+}
+
+.tutor-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tutor-tags {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.personality-tag {
+  padding: 4px 10px;
+  background: #f5f5f5;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #666;
+}
+
+.tutor-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+
+.tutor-info-tags {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.info-tag {
+  font-size: 12px;
+  color: #999;
+}
+
+.tutor-expand-hint {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #999;
+  padding: 8px 16px;
+  background: #f5f5f5;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.tutor-card.expanded {
+  border: 2px solid #111;
+}
+
+.tutor-card.expanded .tutor-expand-hint {
+  background: #111;
+  color: #fff;
+}
+
+/* 튜터 옵션 메뉴 */
+.tutor-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tutor-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tutor-option-btn:hover {
+  background: #fafafa;
+}
+
+.tutor-option-btn:active {
+  background: #f0f0f0;
+  transform: scale(0.98);
+}
+
+.tutor-option-btn svg {
+  color: #666;
+  flex-shrink: 0;
+}
+
+/* 대화 주제 설정 버튼 */
+.topic-setting-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  background: #fff;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.topic-setting-btn:active {
+  background: #f5f5f5;
+  transform: scale(0.98);
+}
+
+.topic-setting-btn svg {
+  color: #7c3aed;
+}
+
+/* Call Button */
+.call-btn {
+  width: 100%;
+  padding: 16px;
+  background: #111;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 8px;
+  transition: all 0.15s ease;
+}
+
+.call-btn:active {
+  background: #333;
+  transform: scale(0.98);
+}
+
+/* ===== 전화 탭 새 디자인 ===== */
+.call-tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 미니멀 카드 (예습/복습) */
+.minimal-cards-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.minimal-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.minimal-card:active {
+  background: #f8f8f8;
+  transform: scale(0.98);
+}
+
+.minimal-card-icon {
+  width: 44px;
+  height: 44px;
+  background: #f5f5f5;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+}
+
+.minimal-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.minimal-card-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+}
+
+.minimal-card-desc {
+  font-size: 12px;
+  color: #888;
+}
+
+/* 전화 탭 내 히스토리 섹션 */
+.call-history-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.call-history-section .month-navigator {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  padding-bottom: 8px;
+  z-index: 5;
+}
+
+/* 내역 목록 스크롤 영역 */
+.history-scroll-area {
+  max-height: 300px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.empty-history-small {
+  text-align: center;
+  padding: 24px;
+  color: #999;
+  font-size: 13px;
+}
+
+/* Custom Tutor Button */
+.custom-tutor-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-top: 12px;
+  transition: all 0.15s ease;
+}
+
+.custom-tutor-btn:active {
+  background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+  transform: scale(0.98);
+}
+
+.custom-tutor-btn-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #111;
+}
+
+/* 맞춤 대화 입력 버튼 */
+.custom-scenario-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%);
+  border: 1.5px solid #c4b5fd;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6d28d9;
+  margin-top: 12px;
+  transition: all 0.15s ease;
+}
+
+.custom-scenario-btn:active {
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+  transform: scale(0.98);
+}
+
+.custom-scenario-btn svg {
+  color: #7c3aed;
+}
+
+/* 테스트 버튼 */
+.test-call-btn {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: #999;
+  border: 1px dashed #ddd;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 12px;
+  transition: all 0.15s ease;
+}
+
+.test-call-btn:active {
+  background: #f5f5f5;
+  color: #666;
+}
+
+/* History Section */
+.history-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Weekly Progress Card - 게이미피케이션 */
+.weekly-progress-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.weekly-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.weekly-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+}
+
+.weekly-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+}
+
+.progress-bar-wrapper {
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: #111;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.weekly-message {
+  font-size: 13px;
+  color: #888;
+}
+
+.weekly-message .achieved {
+  color: #111;
+  font-weight: 600;
+}
+
+/* Summary Card */
+.summary-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.summary-divider-line {
+  display: none;
+}
+
+.summary-item {
+  flex: 1;
+  text-align: center;
+}
+
+.summary-value {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 4px;
+}
+
+.summary-label {
+  font-size: 11px;
+  color: #999;
+}
+
+.summary-divider {
+  width: 1px;
+  height: 36px;
+  background: #eee;
+}
+
+/* Notice Banner */
+.notice-banner {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.notice-icon {
+  font-size: 18px;
+}
+
+.notice-text {
+  flex: 1;
+}
+
+.notice-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 2px;
+}
+
+.notice-desc {
+  font-size: 13px;
+  color: #888;
+}
+
+/* Month Navigator */
+.month-navigator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.month-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+}
+
+.month-arrows {
+  display: flex;
+  gap: 4px;
+}
+
+.month-arrows button {
+  background: none;
+  border: none;
+  padding: 4px;
+  color: #888;
+}
+
+.month-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.delete-all-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid #e5e5e5;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.delete-all-btn:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #ef4444;
+}
+
+/* Filter Checkbox */
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.checkbox.checked {
+  background: #111;
+  border-color: #111;
+  color: white;
+}
+
+.filter-checkbox span {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Call Card V2 - 미니멀 */
+.call-card-v2 {
+  background: #f5f5f5;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 8px;
+}
+
+.call-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.call-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.call-date-v2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.call-stats {
+  display: flex;
+  gap: 6px;
+}
+
+.call-stat {
+  font-size: 11px;
+  color: #666;
+}
+
+/* 복습 버튼 - 미니멀 */
+.quick-review-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.quick-review-btn:active {
+  background: #333;
+}
+
+.call-card-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.delete-session-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #bbb;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.delete-session-btn:active {
+  background: #eee;
+  color: #999;
+}
+
+/* 액션 칩 - 미니멀 */
+.call-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.call-action-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  transition: all 0.15s ease;
+}
+
+.call-action-chip:active {
+  background: #eee;
+}
+
+/* Legacy Call Card (하위호환) */
+.call-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 10px;
+}
+
+.call-type-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.call-date {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 4px;
+}
+
+.call-words {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 16px;
+}
+
+.word-count-ok {
+  color: #111;
+  font-weight: 500;
+}
+
+.word-count-low {
+  color: #bbb;
+}
+
+.word-threshold {
+  color: #ccc;
+}
+
+/* Call Buttons */
+.call-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.call-btn-item {
+  width: 100%;
+  padding: 14px;
+  background: #fafafa;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.call-btn-item:active {
+  background: #f0f0f0;
+}
+
+/* Empty History */
+.empty-history {
+  text-align: center;
+  padding: 60px 20px;
+  background: #fff;
+  border-radius: 16px;
+}
+
+.empty-icon {
+  width: 72px;
+  height: 72px;
+  background: #f5f5f5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.empty-history p {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.empty-history .sub {
+  font-size: 13px;
+  color: #999;
+}
+
+/* Loading */
+.loading-sessions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 20px;
+  background: #fff;
+  border-radius: 16px;
+  color: #888;
+  font-size: 14px;
+}
+
+/* Schedule Section - 개선된 디자인 */
+.schedule-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 선택된 날짜 카드 */
+.selected-date-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.selected-date-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.selected-date-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+}
+
+.selected-date-close {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+  cursor: pointer;
+}
+
+.selected-date-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selected-date-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #fafafa;
+  border-radius: 10px;
+}
+
+.selected-date-item.done {
+  background: #f0f0f0;
+}
+
+.item-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+
+.item-status {
+  font-size: 14px;
+  font-weight: 500;
+  color: #999;
+}
+
+.selected-date-item.done .item-status {
+  color: #111;
+}
+
+.selected-date-empty {
+  text-align: center;
+  padding: 24px;
+  font-size: 14px;
+  color: #999;
+}
+
+/* 알림 설정 - 토스 스타일 */
+.schedule-settings {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.schedule-settings-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 16px;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.schedule-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.schedule-item:first-of-type {
+  padding-top: 0;
+}
+
+.schedule-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.schedule-item-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #111;
+}
+
+.schedule-time {
+  background: #f5f5f5;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.schedule-time::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* Toggle Switch */
+.schedule-toggle {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.schedule-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #e5e5e5;
+  transition: 0.2s ease;
+  border-radius: 13px;
+}
+
+.toggle-slider::before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  transition: 0.2s ease;
+  border-radius: 50%;
+}
+
+.schedule-toggle input:checked + .toggle-slider {
+  background: #111;
+}
+
+.schedule-toggle input:checked + .toggle-slider::before {
+  transform: translateX(18px);
+}
+
+/* 바로가기 버튼 */
+/* 전화 예약 버튼 */
+.schedule-call-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.schedule-call-btn:active {
+  transform: scale(0.98);
+}
+
+.schedule-shortcuts {
+  display: flex;
+  gap: 8px;
+}
+
+.shortcut-btn {
+  flex: 1;
+  padding: 14px;
+  background: #fafafa;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.shortcut-btn:active {
+  background: #f0f0f0;
+}
+
+/* 구글 캘린더 일정 섹션 */
+.google-events-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.google-events-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.google-events-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+}
+
+.event-count {
+  font-size: 13px;
+  color: #888;
+}
+
+.google-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.google-event-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f8f8f8;
+  border-radius: 10px;
+}
+
+.google-event-item.past {
+  opacity: 0.5;
+}
+
+.event-time {
+  font-size: 14px;
+  font-weight: 600;
+  color: #7c3aed;
+  min-width: 50px;
+}
+
+.event-title {
+  font-size: 14px;
+  color: #333;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.google-loading,
+.google-empty {
+  text-align: center;
+  font-size: 14px;
+  color: #888;
+  padding: 20px 0;
+}
+
+/* 구글 캘린더 연결 안내 */
+.google-connect-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  background: #fff;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.google-connect-hint p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.google-connect-hint button {
+  padding: 10px 24px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.google-connect-hint button:active {
+  background: #333;
+}
+
+/* ===== 오늘의 영어 일정 배너 ===== */
+.english-events-banner {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 0 20px 16px;
+}
+
+.english-banner-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.english-banner-header span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.english-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.english-event-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.english-event-item svg {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.english-event-item.past {
+  opacity: 0.5;
+}
+
+.english-event-item.upcoming {
+  background: #fff;
+  border: 1px solid #3b82f6;
+}
+
+.english-event-item.upcoming svg {
+  color: #3b82f6;
+}
+
+.english-event-time {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3b82f6;
+  min-width: 65px;
+}
+
+.english-event-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcoming-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: #3b82f6;
+  padding: 3px 8px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.english-banner-hint {
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+  margin: 0;
+}
+
+/* ===== 홈 탭 스타일 (새 디자인) ===== */
+.home-tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 90px; /* 플로팅 버튼 공간 */
+}
+
+/* 인사 섹션 - 미니멀 */
+.greeting-section {
+  padding: 8px 4px 4px;
+}
+
+.greeting-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+
+/* 홈 섹션 카드 - 미니멀 */
+.home-section-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.home-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 12px;
+}
+
+.home-quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-quiz-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #fafafa;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.home-quiz-item:active {
+  background: #f0f0f0;
+}
+
+.home-quiz-num {
+  width: 28px;
+  height: 28px;
+  background: #111;
+  color: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-quiz-text {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* 주간 학습 카드 - 미니멀 */
+.weekly-cards {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.weekly-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 6px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  position: relative;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.weekly-card:active {
+  transform: scale(0.95);
+}
+
+.weekly-card.today {
+  background: #111;
+}
+
+.weekly-card.today .weekly-card-day,
+.weekly-card.today .weekly-card-date {
+  color: #fff;
+}
+
+.weekly-card.completed:not(.today) {
+  background: #e8e8e8;
+}
+
+.weekly-card-day {
+  font-size: 10px;
+  font-weight: 500;
+  color: #999;
+}
+
+.weekly-card-date {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+}
+
+.weekly-card-check {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 16px;
+  height: 16px;
+  background: #111;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+/* 선택된 요일 카드 */
+.weekly-card.selected {
+  background: #111;
+  box-shadow: 0 0 0 2px #111;
+}
+
+.weekly-card.selected .weekly-card-day,
+.weekly-card.selected .weekly-card-date {
+  color: #fff;
+}
+
+/* 선택된 날짜 세션 목록 */
+.weekly-sessions-list {
+  margin-top: 12px;
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.weekly-sessions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.weekly-sessions-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+}
+
+.weekly-sessions-count {
+  font-size: 12px;
+  color: #888;
+}
+
+.weekly-session-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.weekly-session-item:last-child {
+  margin-bottom: 0;
+}
+
+.weekly-session-item:active {
+  transform: scale(0.98);
+  background: #f8f8f8;
+}
+
+.weekly-session-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.weekly-session-time {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+}
+
+.weekly-session-words {
+  font-size: 12px;
+  color: #888;
+}
+
+/* 최근 대화 - 미니멀 */
+.recent-session-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  background: #f5f5f5;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.recent-session-card:last-child {
+  margin-bottom: 0;
+}
+
+.recent-session-card:active {
+  background: #eee;
+}
+
+.recent-session-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recent-session-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+}
+
+.recent-session-words {
+  font-size: 11px;
+  color: #888;
+}
+
+/* 플로팅 전화하기 버튼 - 동그라미 */
+.floating-call-btn-circle {
+  position: fixed;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  z-index: 50;
+}
+
+.floating-call-btn-circle:active {
+  transform: scale(0.9);
+  background: #333;
+}
+
+/* 플로팅 버튼 아이콘 애니메이션 */
+.floating-call-btn-circle svg {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
